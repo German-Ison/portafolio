@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de cadista</title>
+<meta name="claude:search" content="Portafolio personal de un cadista o proyectista de instalaciones de superficie Oil &amp; Gas, con cuatro proyectos de práctica con datos ficticios. Muestra P&amp;ID, layouts, plantas de cañerías, isométricos, una matriz causa-efecto, un diagrama de lazo y un As Built con nubes de revisión, con vistas de cada plano y enlaces a los PDF. Estilo de hoja de dibujo técnico, blanco con azul y rojo de revisión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1318);--ink:light-dark(#14161a,#e9edf1);--mute:light-dark(#525a63,#a3adb8);
+--blue:light-dark(#1f4e8c,#7fb0ee);--blueb:light-dark(#1f4e8c,#163a68);--red:light-dark(#d1202f,#ff6b72);
+--rule:light-dark(#d5dae0,#2a333d);--soft:light-dark(#eef3f9,#141c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4vw,46px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap;padding-block:10px}
+nav b{font-stretch:112%;font-weight:800;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+.blank{display:inline-block;border-bottom:2px dashed var(--red);color:var(--mute);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--mute);margin:16px 0 18px}
+.role{font-weight:700;color:var(--blue);margin-top:14px}
+.honest{border-left:4px solid var(--red);padding:10px 14px;background:var(--soft);font-size:15.5px;max-width:60ch}
+.figs{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.figs div{font-size:14px;color:var(--mute)}
+.figs strong{display:block;font-size:40px;font-stretch:112%;color:var(--ink);line-height:1}
+.sheet{background:#fff;border:2px solid #14161a;padding:6px;box-shadow:10px 10px 0 var(--blueb);cursor:zoom-in}
+.sheet img{width:100%}
+.cap{font-size:14px;color:var(--mute);margin-top:12px}
+.blue{background:var(--blueb);color:#fff}
+.blue h2,.blue p{color:#fff}
+.blue .sub{color:#d6e4f7}
+.fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:26px;border-top:1px solid rgba(255,255,255,.35)}
+.fn div{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.fn span{display:block;font-weight:600;margin-bottom:8px}
+.chip{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:14px;border-radius:2px}
+.chip:hover,.chip:focus-visible{background:#fff;color:#163a68}
+.proj{border-bottom:1px solid var(--rule)}
+.ph{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:start}
+.code{font-weight:800;font-stretch:112%;color:var(--red);font-size:18px;margin-bottom:8px}
+.ph ul{margin:0;padding-left:20px}
+.ph li{margin-bottom:6px}
+.side{border-top:3px solid var(--ink);padding-top:12px}
+.side h3{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13.5px;padding:4px 9px;background:var(--soft);border-radius:2px}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,380px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:28px}
+.card{scroll-snap-align:start;display:flex;flex-direction:column}
+.card button.th{all:unset;box-sizing:border-box;width:100%;cursor:zoom-in;background:#fff;border:1px solid #9aa3ad;padding:4px;display:block}
+.card button.th:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card h3{font-size:16px;margin:12px 0 2px}
+.card .no{font-size:14px;color:var(--mute)}
+.card .act{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+.card .act a,.card .act button{font:inherit;font-size:15px;font-weight:600;color:var(--blue);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.galnav{display:flex;gap:8px;justify-content:flex-end}
+.galnav button,.cmpbar button{font:inherit;width:44px;height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-size:20px}
+.galnav button:focus-visible{outline:3px solid var(--red)}
+.cmp{margin-top:28px}
+.cmpbox{position:relative;background:#fff;border:2px solid #14161a;overflow:hidden}
+.cmpbox img{width:100%}
+.cmpbox .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmpbox .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--red)}
+.cmpbox .lab{position:absolute;top:10px;font-size:13px;font-weight:700;background:#14161a;color:#fff;padding:4px 8px}
+.cmpbar{display:flex;align-items:center;gap:14px;margin-top:12px}
+.cmpbar input{flex:1;height:44px;accent-color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;margin-top:26px;counter-reset:s}
+.steps div{padding:14px 16px 14px 0;border-top:3px solid var(--ink)}
+.steps b{display:block;font-stretch:112%;margin-bottom:4px}
+.steps div:nth-child(5),.steps div:nth-child(6){border-top-color:var(--red)}
+.norms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 36px;margin-top:30px}
+.norms p{margin:0;font-size:15.5px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 36px;margin-top:24px}
+.contact div{border-top:1px solid rgba(255,255,255,.4);padding-top:10px}
+.contact small{display:block;color:#d6e4f7;font-size:14px}
+.contact .blank{color:#fff;border-color:#ff9aa0;margin-top:4px;min-width:12ch}
+footer{font-size:14px;color:var(--mute)}
+dialog{border:0;padding:0;background:#fff;max-width:96vw;max-height:94vh;width:1400px}
+dialog::backdrop{background:rgba(8,12,18,.85)}
+dialog img{width:100%;height:auto;max-height:calc(94vh - 60px);object-fit:contain}
+.dbar{display:flex;gap:8px;align-items:center;padding:8px;background:#14161a;color:#fff}
+.dbar span{flex:1;font-size:14px;padding-left:6px}
+.dbar a{color:#fff;font-weight:600;padding:10px}
+.dbar button{font:inherit;min-width:44px;height:44px;border:1px solid #fff;background:none;color:#fff;cursor:pointer;font-size:18px}
+@media(max-width:860px){.hero,.ph{grid-template-columns:minmax(0,1fr)}.sheet{box-shadow:6px 6px 0 var(--blueb)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap band" style="padding-block:0">
+<b>Portafolio de cadista</b>
+<a href="#funciones">Funciones</a><a href="#proyectos">Proyectos</a><a href="#metodo">Método</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<p style="font-size:22px;font-weight:800;font-stretch:112%;margin:0">Germán Ison</p>
+<p class="role">Cadista / proyectista · Oil &amp; Gas</p>
+<h1 style="margin-top:12px">Planos de instalaciones de superficie, del P&amp;ID al As Built</h1>
+<p class="lead">P&amp;ID, layouts, plantas de cañerías, trazas de líneas de conducción, isométricos, diagramas de lazo, matrices causa-efecto y documentación conforme a obra, con carátula IRAM, tabla de revisiones y nubes como se emiten en proyecto.</p>
+<p class="honest"><strong>Portafolio personal de práctica.</strong> Los cuatro proyectos son ejercicios con datos ficticios, armados para mostrar método y criterio de dibujo. No son trabajos hechos para empresas ni muestran instalaciones reales.</p>
+<div class="figs">
+<div><strong>4</strong>proyectos de práctica</div>
+<div><strong>18</strong>láminas</div>
+<div><strong>IRAM</strong>rótulo, formatos y unidades locales</div>
+</div>
+</div>
+<figure style="margin:0">
+<button id="heroimg" aria-label="Ampliar el P&amp;ID del separador V-201" style="all:unset;display:block;width:100%;cursor:zoom-in">
+<div class="sheet"><img src="img/BE2-PID-001_RevA.webp" alt="P&amp;ID del separador general V-201 con lazos de presión y nivel, PSV y parada de emergencia" width="1800" height="1273"></div>
+</button>
+<figcaption class="cap">BE2-PID-001 · P&amp;ID del separador V-201: lazos de presión y nivel, PSV a antorcha y cierre de emergencia por PSHH / LSHH.</figcaption>
+</figure>
+</div></header>
+
+<section class="band blue" id="funciones"><div class="wrap">
+<h2>Cada función del puesto tiene su plano</h2>
+<p class="sub" style="margin-top:12px">Tocá un plano para verlo ampliado.</p>
+<div class="fn" id="fn"></div>
+</div></section>
+
+<main id="proyectos"></main>
+
+<section class="band" id="metodo"><div class="wrap">
+<h2>Cómo trabajo un plano</h2>
+<p class="lead">El mismo circuito en los cuatro proyectos: de la información de Ingeniería a la emisión, y de vuelta con el relevamiento de campo.</p>
+<div class="steps">
+<div><b>Datos de ingeniería</b>PFD, listas de equipos, specs y filosofía de control. Lo que falta queda como A CONFIRMAR.</div>
+<div><b>Dibujo</b>Layers, bloques y textos normalizados. Tags ISA únicos y numeración de líneas completa.</div>
+<div><b>Control</b>Chequeo de tags, carátula, cotas que cierran y lista de materiales contra lo dibujado.</div>
+<div><b>Emisión</b>Rev A para revisión, Rev 0 apto para construcción, con tabla de revisiones.</div>
+<div><b>Relevamiento</b>En campo, con permiso de trabajo, EPP y detector de H2S: diámetros, válvulas, instrumentos y redlines sobre el plano impreso.</div>
+<div><b>As Built</b>Cambios con nube y delta de la revisión, y estado conforme a obra.</div>
+</div>
+<div class="norms">
+<p><strong>Simbología.</strong> ANSI/ISA-5.1 para instrumentos, ISA-5.4 para diagramas de lazo e ISO 10628 para diagramas de proceso.</p>
+<p><strong>Dibujo.</strong> IRAM 4501 a 4508: formatos, márgenes, letras, escalas y rótulo.</p>
+<p><strong>Cañerías.</strong> ASME B31.3 en plantas, B16.5 y B16.9 para bridas y accesorios. En gas, NAG-100 de ENARGAS, y en ductos de líquidos, la reglamentación de la Secretaría de Energía.</p>
+<p><strong>Unidades.</strong> Presión manométrica en kg/cm², cotas en mm, diámetros nominales en pulgadas, caudales en m³/d y Sm³/d, decimales con coma.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Proyectos de práctica con datos ficticios: nombres de yacimientos, pozos, equipos y empresas inventados. Planos no aptos para construcción. Archivos DXF disponibles a pedido.</p>
+</div></footer>
+
+<dialog id="dlg" aria-label="Plano ampliado">
+<div class="dbar"><button id="dprev" aria-label="Plano anterior">‹</button><button id="dnext" aria-label="Plano siguiente">›</button><span id="dcap"></span><a id="dpdf" href="#" target="_blank" rel="noopener">Abrir PDF</a><button id="dclose" aria-label="Cerrar">✕</button></div>
+<img id="dimg" alt="">
+</dialog>
+
+<script>
+{
+const P = [
+ {id:"ce1015", code:"Pozo CE-1015", title:"Conexión de un pozo nuevo a batería",
+  text:"Pozo con bombeo mecánico (AIB) en un yacimiento ficticio del sur de Mendoza, que se conecta a una batería existente con una línea de conducción enterrada de 3\" y 1.450 m. El ejercicio parte de una solicitud de trabajo y termina en el legajo completo, con listados en Excel, archivos PCF de los isométricos y un modelo 3D de la boca de pozo.",
+  did:["P&ID de boca de pozo y del tie-in en el manifold existente (slot de reserva).","Layout de locación, planta de piping y traza de la línea de conducción con progresivas.","Isométricos de producción y gas de casing con lista de materiales y mapa de soldaduras.","Listados de líneas, instrumentos y válvulas, con datos de diseño y prueba hidráulica."],
+  tags:["P&ID","Tie-in","Layout","Cañerías","Traza","Isométricos","Listados","3D"],
+  d:[["CE1015-PID-001_RevA","P&ID boca de pozo y línea de conducción"],["CE1015-PID-002_RevA","P&ID tie-in en manifold de batería"],["CE1015-LAY-001_RevA","Layout de locación"],["CE1015-PIP-001_RevA","Planta de piping boca de pozo"],["CE1015-TRZ-001_RevA","Traza de la línea de conducción"],["CE1015-ISO-001_RevA","Isométrico 3\"-PR-1001-B3A"],["CE1015-ISO-002_RevA","Isométrico 2\"-GN-1002-B3A"],["CE1015-LST-001_RevA","Listados de líneas, instrumentos y válvulas"],["CE1015-M3D-001_RevA","Modelo 3D de la boca de pozo"]]},
+ {id:"be2", code:"Batería BE-2", title:"Ampliación de batería con separador y tanques",
+  text:"Ampliación de una batería con un separador general bifásico, dos tanques de petróleo de 160 m³ y bombas de transferencia a la unidad LACT. El foco está en los lazos de control, las protecciones, la lógica de parada y la disposición de equipos en planta.",
+  did:["P&ID del separador V-201: control de presión con by-pass, control de nivel, medición de gas y PSV a antorcha.","Parada de emergencia: PSHH y LSHH cierran la SDV de entrada mediante interlock.","P&ID de tanques con cierre por LSHH y bombas en configuración operación + reserva.","Planta general a escala 1:100 con coordenadas, muro de contención y separación entre tanques.","Matriz causa-efecto de la parada de emergencia y diagrama de lazo del control de nivel, de campo a tablero PLC."],
+  tags:["P&ID","Lazos de control","ESD","Causa-efecto","Diagrama de lazo","Layout 1:100"],
+  d:[["BE2-PID-001_RevA","P&ID separador general V-201"],["BE2-PID-002_RevA","P&ID tanques y bombas de transferencia"],["BE2-LAY-001_RevA","Planta general de equipos 1:100"],["BE2-CEM-001_RevA","Matriz causa-efecto (ESD)"],["BE2-LZO-001_RevA","Diagrama de lazo LIC-2007"]]},
+ {id:"mp4", code:"Manifold MP-4", title:"As Built de un manifold de producción",
+  text:"Actualización conforme a obra de un manifold de producción de cuatro posiciones (slots). A partir de un relevamiento de campo ficticio se pasan los redlines a la Rev 0 emitida, se nublan los cambios y se emite la Rev 1 conforme a obra con su tabla de revisiones.",
+  did:["Comparación entre emisiones para que cada diferencia esté pedida y nublada.","Corrección del diámetro del colector general relevado en campo (8\" en lugar de 6\").","Manómetro encontrado en obra, posición sin pozo pasada a reserva y drenaje agregado.","Tabla de redlines en el plano con la acción tomada por cada cambio."],
+  tags:["As Built","Relevamiento","Nubes de revisión","Control de revisiones"],
+  d:[["MP4-PID-001_Rev0","P&ID manifold MP-4 · Rev 0 apto para construcción"],["MP4-PID-001_Rev1","P&ID manifold MP-4 · Rev 1 conforme a obra"]], cmp:true},
+ {id:"pia3", code:"Planta PIA-3", title:"Planta de inyección de agua",
+  text:"PIA de recuperación secundaria, de alta presión: tanque de agua tratada, bombas booster, filtrado y bombas triplex a 150 kg/cm² hacia el manifold de pozos inyectores. Incluye el isométrico de la línea de descarga.",
+  did:["P&ID con bombas booster y triplex en paralelo, filtros con ΔP y PSV en cada triplex.","Medición de caudal y presión de descarga hacia SCADA.","Isométrico de la descarga en spec clase 1500 RTJ, con cotas, elevaciones y coordenadas.","Datos de línea (diseño, prueba hidráulica, END) y lista de materiales."],
+  tags:["P&ID","Alta presión","Isométrico","Lista de materiales"],
+  d:[["PIA3-PID-001_RevA","P&ID planta de inyección de agua"],["PIA3-ISO-001_RevA","Isométrico 3\"-AI-3010-D6A"]]}
+];
+const F = [
+ ["Planos de ejecución de instalaciones de superficie",[["be2","BE2-LAY-001_RevA"],["ce1015","CE1015-PIP-001_RevA"],["ce1015","CE1015-TRZ-001_RevA"]]],
+ ["P&ID de procesos completos",[["be2","BE2-PID-001_RevA"],["be2","BE2-PID-002_RevA"],["pia3","PIA3-PID-001_RevA"]]],
+ ["Planos As Built (conforme a obra)",[["mp4","MP4-PID-001_Rev1"]]],
+ ["Relevamiento en campo y actualización documental",[["mp4","MP4-PID-001_Rev0"],["mp4","MP4-PID-001_Rev1"]]],
+ ["Planos de cañerías, layouts de equipos y documentación constructiva",[["ce1015","CE1015-LAY-001_RevA"],["ce1015","CE1015-PIP-001_RevA"],["be2","BE2-LAY-001_RevA"]]],
+ ["Isométricos de cañerías",[["ce1015","CE1015-ISO-001_RevA"],["ce1015","CE1015-ISO-002_RevA"],["pia3","PIA3-ISO-001_RevA"]]],
+ ["Modificaciones de Ingeniería en la documentación vigente",[["ce1015","CE1015-PID-002_RevA"],["mp4","MP4-PID-001_Rev1"]]],
+ ["Información gráfica ordenada y con control de revisiones",[["mp4","MP4-PID-001_Rev1"],["ce1015","CE1015-LST-001_RevA"]]],
+ ["Interpretar documentación de ingeniería y llevarla a planos",[["be2","BE2-CEM-001_RevA"],["be2","BE2-LZO-001_RevA"]]],
+ ["Trabajo con Ingeniería, Operaciones y Mantenimiento",[["be2","BE2-LZO-001_RevA"],["be2","BE2-CEM-001_RevA"],["ce1015","CE1015-LST-001_RevA"]]]
+];
+const all = P.flatMap(p => p.d.map(([f,t]) => ({f,t,p})));
+const idx = f => all.findIndex(x => x.f === f);
+const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const no = f => f.replace(/_Rev(\w+)$/, " · Rev $1");
+
+document.getElementById("fn").innerHTML = F.map(([t,l]) =>
+ `<div><span>${t}</span>${l.map(([,f]) => `<a class="chip" href="#${f}" data-f="${f}">${no(f).split(" · ")[0]}</a>`).join("")}</div>`).join("");
+
+document.getElementById("proyectos").innerHTML = P.map(p => `
+<section class="band proj" id="${p.id}"><div class="wrap">
+<div class="ph">
+<div><p class="code">${p.code}</p><h2>${p.title}</h2><p class="lead">${p.text}</p></div>
+<div class="side"><h3>Qué dibujé</h3><ul>${p.did.map(x => `<li>${x}</li>`).join("")}</ul>
+<div class="tags">${p.tags.map(x => `<span>${x}</span>`).join("")}</div></div>
+</div>
+${p.cmp ? `<div class="cmp"><h3>Rev 0 contra Rev 1: deslizá para ver los cambios nublados</h3>
+<div class="cmpbox" id="cmpbox" style="margin-top:12px"><img src="img/MP4-PID-001_Rev0.webp" alt="Rev 0 apto para construcción" loading="lazy" width="1800" height="1273"><img class="top" src="img/MP4-PID-001_Rev1.webp" alt="Rev 1 conforme a obra con nubes de revisión" loading="lazy" width="1800" height="1273"><span class="line"></span><span class="lab" style="left:10px">Rev 0</span><span class="lab" style="right:10px">Rev 1 As Built</span></div>
+<div class="cmpbar"><label for="cmpr">Rev 0</label><input type="range" id="cmpr" min="0" max="100" value="45"><span>Rev 1</span></div></div>` : ""}
+<div class="gal" id="g-${p.id}">${p.d.map(([f,t]) => `
+<article class="card" id="${f}"><button class="th" data-f="${f}" aria-label="Ampliar ${esc(t)}"><img src="img/${f}_t.webp" alt="${esc(t)}" loading="lazy" width="720" height="509"></button>
+<h3>${esc(t)}</h3><span class="no">${no(f)}</span>
+<div class="act"><button data-f="${f}">Ver ampliado</button><a href="pdf/${f}.pdf" target="_blank" rel="noopener">PDF</a></div></article>`).join("")}</div>
+${p.d.length > 2 ? `<div class="galnav"><button data-g="g-${p.id}" data-s="-1" aria-label="Anterior">‹</button><button data-g="g-${p.id}" data-s="1" aria-label="Siguiente">›</button></div>` : ""}
+</div></section>`).join("");
+
+const dlg = document.getElementById("dlg"), dimg = document.getElementById("dimg"),
+ dcap = document.getElementById("dcap"), dpdf = document.getElementById("dpdf");
+let cur = 0;
+const show = i => {
+ cur = (i + all.length) % all.length; const x = all[cur];
+ dimg.src = `img/${x.f}.webp`; dimg.alt = x.t;
+ dcap.textContent = `${no(x.f)} · ${x.t}`; dpdf.href = `pdf/${x.f}.pdf`;
+ if (!dlg.open) dlg.showModal();
+};
+document.addEventListener("click", e => {
+ const b = e.target.closest("button[data-f]");
+ if (b) { show(idx(b.dataset.f)); return; }
+ const c = e.target.closest("a.chip");
+ if (c) { e.preventDefault(); show(idx(c.dataset.f)); return; }
+ const g = e.target.closest("button[data-g]");
+ if (g) { const el = document.getElementById(g.dataset.g); el.scrollBy({left: +g.dataset.s * (el.firstElementChild.offsetWidth + 18), behavior: "smooth"}); }
+});
+document.getElementById("heroimg").addEventListener("click", () => show(idx("BE2-PID-001_RevA")));
+document.getElementById("dprev").onclick = () => show(cur - 1);
+document.getElementById("dnext").onclick = () => show(cur + 1);
+document.getElementById("dclose").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+const r = document.getElementById("cmpr"), box = document.getElementById("cmpbox");
+const setx = () => box.style.setProperty("--x", r.value + "%");
+r.addEventListener("input", setx); setx();
+}
+</script>
+</body>
+</html>
